@@ -60,7 +60,7 @@ At this point you designate the class above with the [@designate](https://docs.o
 
 Don't forget to include factory=true, otherwise OSGi will try to register this component as singletone!
 # The ocd translated to xml
-The @Designate annotation will create at build-time the so-called metatype specification, which is basicaly another XML file: OSGI-INF/metatype/my_wiregraph_component.xml. Its content is similar to the following:
+The @Designate annotation will create at build-time the so-called [metatype specification](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.metatype.html), which is basicaly another XML file: OSGI-INF/metatype/my_wiregraph_component.xml. Its content is similar to the following:
 
 <?xml version="1.0" encoding="UTF-8"?>
 <scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="my_wiregraph_component" configuration-policy="require" factory="my_wiregraph_component " activate="activate" deactivate="deactivate" modified="updated">
@@ -80,18 +80,20 @@ The @Designate annotation will create at build-time the so-called metatype speci
 </scr:component>
 # Finishing the Kura Component methods
 To complete the implementation you need to define and annotate the activate method:
-`    @Activate`
-    `protected void activate(ComponentContext componentContext, Map<String, Object> properties) {`
-        `this.componentPid = String.valueOf(properties.get(KURA_SERVICE_PID)); //superflous`
-        `this.wireSupport = this.wireHelperService.newWireSupport(this,ServiceReference<WireComponent>) componentContext.getServiceReference()); //Don't forget this!!!`
-        `context = componentContext; //superflous`
-        `updated(properties); //needed`
-        `logger.info("Activated");`
-    `}`
-
+```    @Activate
+    protected void activate(ComponentContext componentContext, Map<String, Object> properties) {
+        this.componentPid = String.valueOf(properties.get(KURA_SERVICE_PID)); //superflous
+        this.wireSupport = this.wireHelperService.newWireSupport(this,ServiceReference<WireComponent>) componentContext.getServiceReference()); //Don't forget this!!!
+        context = componentContext; //superflous
+        updated(properties); //needed
+        logger.info("Activated");
+    }
+```
 Next you should write the deactive and update methods. They are for the lifecycle of the Component.
 # Finishing the methods for the WireGraph
 Finally you should write the onWireReceive method. This is called by the WireGraph service to send data to this component through a "Kura wire".
-`    @Override`
-    `public void onWireReceive(WireEnvelope wireEnvelope) {`
-        `logger.info("Received WireEnvelope");`
+```
+     @Override
+     public void onWireReceive(WireEnvelope wireEnvelope) {
+        logger.info("Received WireEnvelope");
+```

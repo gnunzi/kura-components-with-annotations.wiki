@@ -1,1 +1,1 @@
-Welcome to the kuradev wiki!
+* [Create Kura WireGraph Component](https://github.com/gnunzi/kuradev/wiki/Create-WireGraph-Component-in-Eclipse-Kura)

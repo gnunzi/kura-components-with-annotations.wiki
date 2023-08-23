@@ -34,6 +34,8 @@ The javadoc explains this behaviour:
 
 Note that OSGi talks about "[Declarative Services](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.component.htm)". The "declaration of a service" is actually done by simply implementing an interface, in this case _ConfigurableComponent_. Additional "declarations" can be done through the @Component Annotation. At build time, the file `OSGI-INF/com.mycompany.cool.project.impl.MyFirstComponent.xml` will be created with all the "service declarations" for OSGi Equinox.
 
+If your class is implementing other interfaces that don't need to be registeres as OSGi services (example: `public class MyFirstComponent implements ConfigurableComponent, MyOwnInterface`), you need to use this instruction: `@Component(service = ConfigurableComponent.class}`
+
 # Admin UI behind the scene
 From the javadoc you learn that the Admin UI is not handling your new Component directly, but the Kura [ConfigurationService](https://download.eclipse.org/kura/docs/api/3.0.0/apidocs/org/eclipse/kura/configuration/ConfigurationService.html) is responsible for it.
 
@@ -85,5 +87,6 @@ At this point the _Kura Configuration Serivce_ will find your Component and do t
 
 Again, please bear in mind that OSGi / Equinox handles the Component lifecycle. Kura just looks for the _ConfigurableComponent_ marker (i.e. Java Interface). The _ConfigurableComponent_ marker is actually an OSGi Service. It is a Service that provides no functionality (the Java interface is empty), but Kura uses the "OSGi services container" to find all Components offering the _ConfigurableComponent_ Service.
 
+Jump to [part two](https://github.com/gnunzi/kuradev/wiki/Development-of-a-new-Kura-Component-%E2%80%90-Part-two) to add a configuration object to your OSGi Service Component / Kura Component.
 
 Credit: The code snippets are taken from https://blog.osoco.de/2015/08/osgi-components-simply-simple-part-i/

@@ -26,11 +26,13 @@ import org.osgi.service.component.annotations.Component;
 import org.eclipse.kura.configuration.ConfigurableComponent
 
 @Component
-public class MyFirstComponent extends ConfigurableComponent { }
+public class MyFirstComponent implements ConfigurableComponent { }
 ```
 
 The javadoc explains this behaviour:
 >Marker interface for all Service Component that wants to expose the Configuration through the ConfigurationService. The Configuration Service tracks all OSGi Components which implement the ConfigurableComponent marker interface.
+
+Note that OSGi talks about "[Declarative Services](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.component.htm)". The "declaration of a service" is actually done by simply implementing an interface, in this case _ConfigurableComponent_. Additional "declarations" can be done through the @Component Annotation. At build time, the file `OSGI-INF/com.mycompany.cool.project.impl.MyFirstComponent.xml` will be created with all the "service declarations" for OSGi Equinox.
 
 # Admin UI behind the scene
 From the javadoc you learn that the Admin UI is not handling your new Component directly, but the Kura [ConfigurationService](https://download.eclipse.org/kura/docs/api/3.0.0/apidocs/org/eclipse/kura/configuration/ConfigurationService.html) is responsible for it.
@@ -52,7 +54,7 @@ import org.osgi.service.component.ComponentContext;
 import java.util.Map;
 
 @Component
-public class MyFirstComponent {
+public class MyFirstComponent implements ConfigurableComponent {
   
     private final ComponentContext componentContext; //not necessary but maybe useful
     

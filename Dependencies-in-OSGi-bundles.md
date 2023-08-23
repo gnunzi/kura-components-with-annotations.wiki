@@ -11,3 +11,9 @@ The most safe approach is the second one: it creates a bundle with no Import-Pac
 The first approach creates a dependency between bundles. In particular, if the bundle exporting the package is maintaned by an external party, the jar library might get silently updated. You need to trace which jar libraries to import from which bundle.
 
 If two bundles have services exchanging objects, then the classes of these objects _must_ come from the same jar library, i.e. the second approach.
+
+Exports are clarified here: https://bnd.bndtools.org/heads/export_package.html 
+
+Bundle Plugin: https://felix.apache.org/documentation/_attachments/components/bundle-plugin/
+
+Maven phases:https://medium.com/@yetanothersoftwareengineer/maven-lifecycle-phases-plugins-and-goals-25d8e33fa22 

@@ -25,9 +25,10 @@ According to this blog, you can use the configuration object immediatly in the a
 ```
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.eclipse.kura.configuration.ConfigurableComponent
  
 @Component
-public class MyFirstComponent {
+public class MyFirstComponent implements ConfigurableComponent {
  
     @Activate
     protected void activate( MyComponentConfig config ) {
@@ -82,10 +83,11 @@ The metatype information can be more complex, please refer to [@AttributeDefinit
 The final step is to bind the ocd to the Service Component:
 ```
 import org.osgi.service.metatype.annotations.Designate;
- 
+import org.eclipse.kura.configuration.ConfigurableComponent
+
 @Component
 @Designate( ocd = MyComponentConfig.class )
-public class MyFirstComponent {
+public class MyFirstComponent implements ConfigurableComponent {
   
     @Activate
     protected void activate( MyComponentConfig config ) {

@@ -42,7 +42,7 @@ Interestingly, I always saw the following pattern `protected void activate(Map<S
 When the above component is activated, OSGI tries to get a configuration from the configuration admin. The first time, there is no configuration, so OSGi will take the default values of _MyComponentConfig_. The Kura Configuration Service receives the configuration too and saves it in the snapshot, so next time the values will not come from the default values of _MyComponentConfig_, but from the Kura Snapshot.
 
 # Human readable information for the Kura Admin UI
-The Configuration Object so far is not yet ready for the Kura Admin UI. The UI needs some human readable information like a name, a description for the user, valid values etc. This information is specified by OSGi already in the so-called Metatype Specification.
+The Configuration Object so far is not yet ready for the Kura Admin UI. The UI needs some human readable information like a name, a description for the user, valid values etc. This information is specified by OSGi already in the so-called [Metatype Specification](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.metatype.html).
 
 OSGi tells you the following:
 1. Annotate your configuration object (the @interface) with [@ObjectClassDefinition](https://docs.osgi.org/javadoc/osgi.cmpn/7.0.0/org/osgi/service/metatype/annotations/ObjectClassDefinition.html)

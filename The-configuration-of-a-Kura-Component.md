@@ -4,7 +4,7 @@ Now you can add the configuration to your Kura Component. Bear in mind that Kura
 >Configuration Admin is a service persisting configurations – these configurations are dictionaries where the key is a string and the value can be one of the simple Java types or an array or collection of such a type.
 
 # The Configuration Object
-The Configuration is practically defined with a new annotation type: `public @interface MyComponentConfig {}`. Note that this is not an _interface_, but a new annotation type (_@interface_). As a side note, this is referred in OSGi as "Component Property Type".
+The Configuration is practically defined with a new annotation type: `public @interface MyComponentConfig {}`. Note that this is not an _interface_, but a new annotation type (_@interface_). As a side note, this is referred in OSGi as "[Component Property Type](https://docs.osgi.org/specification/osgi.cmpn/7.0.0/service.component.html#org.osgi.service.component.annotations.ComponentPropertyType)".
 
 Why _@interface_ and not _interface_? See [this blog](https://blog.osoco.de/2015/08/osgi-components-simply-simple-part-ii/):
 
@@ -45,8 +45,8 @@ When the above component is activated, OSGI tries to get a configuration from th
 The Configuration Object so far is not yet ready for the Kura Admin UI. The UI needs some human readable information like a name, a description for the user, valid values etc. This information is specified by OSGi already in the so-called Metatype Specification.
 
 OSGi tells you the following:
-1. Annotate your configuration object (the @interface) with @ObjectClassDefinition
-1. Annotate each attribute of your configuration object with @AttributeDefinition.
+1. Annotate your configuration object (the @interface) with [@ObjectClassDefinition](https://docs.osgi.org/javadoc/osgi.cmpn/7.0.0/org/osgi/service/metatype/annotations/ObjectClassDefinition.html)
+1. Annotate each attribute of your configuration object with [@AttributeDefinition](https://docs.osgi.org/javadoc/osgi.cmpn/7.0.0/org/osgi/service/metatype/annotations/AttributeDefinition.html).
 
 Here is an example:
 ```
@@ -71,7 +71,7 @@ public @interface MyComponentConfig {
 ```
 Kura uses this OSGi metatype information identified by _@ObjectClassDefinition_ to populate its Admin UI. 
 
-The metatype information can be more complex, please refer to [@AttributeDefinition](https://docs.osgi.org/javadoc/r6/cmpn/org/osgi/service/metatype/annotations/AttributeDefinition.html). The following example should generate a list selector in the UI:
+The metatype information can be more complex, please refer to [@AttributeDefinition](https://docs.osgi.org/javadoc/osgi.cmpn/7.0.0/org/osgi/service/metatype/annotations/AttributeDefinition.html). The following example should generate a list selector in the UI:
 ```
 @AttributeDefinition(name = "Active", cardinality = 0, required = true, //
    description = "You can disable this function", options = {@Option(label = "off", value = "off"),
@@ -98,3 +98,5 @@ So again, we are putting together three pieces together:
 1. Addition of metatype information. This information is specified in OSGi, but used by the Kura Admin UI only.
 # Conclusions
 At this point the new OSGi Service Component should appear in the Kura Admin UI as well. Kura will handle the configuration according to its snapshot concept.
+
+Credit: The code snippets are taken from [this blog](https://blog.osoco.de/2015/11/osgi-components-simply-simple-part-iii/).

@@ -87,6 +87,6 @@ At this point the _Kura Configuration Serivce_ will find your Component and do t
 
 Again, please bear in mind that OSGi / Equinox handles the Component lifecycle. Kura just looks for the _ConfigurableComponent_ marker (i.e. Java Interface). The _ConfigurableComponent_ marker is actually an OSGi Service. It is a Service that provides no functionality (the Java interface is empty), but Kura uses the "OSGi services container" to find all Components offering the _ConfigurableComponent_ Service.
 
-Jump to [part two](https://github.com/gnunzi/kuradev/wiki/Development-of-a-new-Kura-Component-%E2%80%90-Part-two) to add a configuration object to your OSGi Service Component / Kura Component.
+Jump to [part two](https://github.com/gnunzi/extending-kura/wiki/New-Kura-Component-%E2%80%90-2) to add a configuration object to your OSGi Service Component / Kura Component.
 
 Credit: The code snippets are taken from https://blog.osoco.de/2015/08/osgi-components-simply-simple-part-i/

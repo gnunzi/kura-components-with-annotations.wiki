@@ -1,4 +1,4 @@
-Be sure that you did the [Development of a new Kura Component](https://github.com/gnunzi/kuradev/wiki/Development-of-a-new-Kura-Component) first. Equinox will register a new Component providin the _ConfigurableComponent_ Service. You learned that the _ConfigurableComponent_ Service is basically an empty Java interface used as a "marker" for Kura.
+Be sure that you did the [Development of a new Kura Component](https://github.com/gnunzi/extending-kura/wiki/New-Kura-Component-%E2%80%90-1) first. Equinox will register a new Component providin the _ConfigurableComponent_ Service. You learned that the _ConfigurableComponent_ Service is basically an empty Java interface used as a "marker" for Kura.
 
 Now you can add the configuration to your Kura Component. Bear in mind that Kura relies on the OSGi Configuration Admin, so you will use OSGi instructions in your code. Here is a definition of the OSGi Configuration Admin:
 >Configuration Admin is a service persisting configurations – these configurations are dictionaries where the key is a string and the value can be one of the simple Java types or an array or collection of such a type.
